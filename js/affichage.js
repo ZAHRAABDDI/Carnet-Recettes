@@ -52,13 +52,17 @@ function afficherRecettes(recettes) {
         tempsPreparation.textContent = `Temps de préparation : ${recette.prepTimeMinutes} min`;
         tempsPreparation.className = "text-orange-600 font-semibold";
 
-        details.appendChild(titreRecette);
-        details.appendChild(cuisine);
-        details.appendChild(difficulty);
-        details.appendChild(tempsPreparation);
+        
+        const butnSuprimer=document.createElement("button")
+        butnSuprimer.textContent="Suprimer"
+        butnSuprimer.className ="bg-red-600 text-white rounded-lg py-2 px-2 hover:bg-red-600 transition duration-300 border border-red-800 font-semibold mt-3"
+        butnSuprimer.dataset.id = recette.id
+        butnSuprimer.classList.add("btn-supprimer")
+        details.append(titreRecette,cuisine,difficulty,tempsPreparation,butnSuprimer);
+      
 
-        carte.appendChild(imageRecette);
-        carte.appendChild(details);
+        carte.append(imageRecette,details);
+       
 
         listeRecettes.appendChild(carte);
     });

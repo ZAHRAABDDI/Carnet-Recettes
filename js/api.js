@@ -35,5 +35,11 @@ async function  postRecipes(nouvelleRecette){
 }
 
 
-export{getRecipes,rechercherRecettes,postRecipes};
+export{getRecipes,rechercherRecettes,postRecipes,deleteRecepes};
 export default api;
+
+async function deleteRecepes(id) {
+    const response =await api.delete(`recipes/${id}/`)
+    return response.data
+    
+}
